@@ -18,8 +18,9 @@ export function HeroSection() {
       </div>
 
       <div className="relative z-10 flex flex-col items-center justify-center flex-grow text-center px-4">
-        <h1 className="font-headline text-5xl md:text-8xl lg:text-9xl font-black uppercase tracking-tighter text-balance">
-          Project HEAVEN
+        <h1 className="flex items-center justify-center gap-x-1 md:gap-x-2">
+          <span className="font-body text-lg md:text-2xl text-white/60 uppercase tracking-widest relative -top-2 md:-top-4">Project</span>
+          <span className="font-headline text-5xl md:text-8xl lg:text-9xl font-black uppercase tracking-tighter">HEAVEN</span>
         </h1>
         <h2 className="mt-4 max-w-2xl font-body text-lg md:text-2xl text-white/80 text-balance">
           A $1 Billion Strategic Investment in Egypt&apos;s Agricultural Future
