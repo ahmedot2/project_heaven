@@ -1,3 +1,21 @@
+import { HeroSection } from '@/components/scrolly-sections/hero-section'
+import { OpportunitySection } from '@/components/scrolly-sections/opportunity-section'
+import { MegaProjectsSection } from '@/components/scrolly-sections/mega-projects-section'
+import { PillarsSection } from '@/components/scrolly-sections/pillars-section'
+import { FinancialsSection } from '@/components/scrolly-sections/financials-section'
+import { PartnersSection } from '@/components/scrolly-sections/partners-section'
+import { ConclusionSection } from '@/components/scrolly-sections/conclusion-section'
+
 export default function Home() {
-  return <></>;
+  return (
+    <main>
+      <HeroSection />
+      <OpportunitySection />
+      <MegaProjectsSection />
+      <PillarsSection />
+      <FinancialsSection />
+      <PartnersSection />
+      <ConclusionSection />
+    </main>
+  )
 }
