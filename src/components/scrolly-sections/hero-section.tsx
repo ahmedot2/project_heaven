@@ -6,7 +6,7 @@ export function HeroSection() {
       {/* Video Background Layer */}
       <div className="absolute top-0 left-0 w-full h-full z-0">
         <video
-          src="/hero-background-video.mp4"
+          src="/videos/hero-background-video.mp4"
           autoPlay
           loop
           muted
