@@ -3,7 +3,7 @@
 import { useRef } from 'react';
 import { useOnScreen } from '@/hooks/use-on-screen';
 import { cn } from '@/lib/utils';
-import { AiSummary } from '@/components/ai-summary';
+import { KeyTakeaways } from '@/components/key-takeaways';
 
 const partners = [
   'CITIC Limited',
@@ -14,9 +14,13 @@ const partners = [
   'Chaucer Foods',
 ];
 
-const contentToSummarize = `
-To execute a project of this scale, we will leverage world-leading Chinese firms. For land development, CITIC Limited and Sinohydro Group offer unparalleled infrastructure expertise. For agritech, SANANBIO provides cutting-edge vertical farming solutions. For processing and global distribution, COFCO Group and Chaucer Foods offer advanced technology and established market access. These partnerships are critical to de-risking the project and ensuring operational excellence.
-`;
+const takeaways = [
+    "World-leading Chinese firms will be leveraged for execution.",
+    "CITIC and Sinohydro offer infrastructure expertise for land development.",
+    "SANANBIO provides cutting-edge vertical farming and agritech solutions.",
+    "COFCO Group and Chaucer Foods ensure advanced processing and global distribution.",
+    "These partnerships de-risk the project and ensure operational excellence."
+];
 
 export function PartnersSection() {
   const ref = useRef<HTMLDivElement>(null);
@@ -24,7 +28,7 @@ export function PartnersSection() {
 
   return (
     <section ref={ref} className="relative bg-white text-black py-24 md:py-32">
-       <AiSummary contentToSummarize={contentToSummarize} className="absolute top-4 right-4 text-black/50 hover:text-black hover:bg-black/10" />
+       <KeyTakeaways takeaways={takeaways} className="absolute top-4 right-4 text-black/50 hover:text-black hover:bg-black/10" />
       <div className="container mx-auto px-4 text-center">
         <h2 className="font-headline text-5xl md:text-7xl font-black uppercase tracking-tighter">
           Strategic Partnerships

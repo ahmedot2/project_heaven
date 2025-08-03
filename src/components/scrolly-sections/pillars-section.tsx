@@ -1,5 +1,5 @@
 import Image from 'next/image';
-import { AiSummary } from '@/components/ai-summary';
+import { KeyTakeaways } from '@/components/key-takeaways';
 
 const pillarContent = [
   {
@@ -9,7 +9,7 @@ const pillarContent = [
     description: 'Securing the raw material supply chain by acquiring and developing significant land parcels within Egypt’s mega-projects for strategic and high-value crops.',
     image: 'https://placehold.co/1200x800',
     imageHint: 'modern irrigation system',
-    summary: "Pillar 1 focuses on Large-Scale Land Acquisition and Modern Farming with a $400M investment. The goal is to acquire and develop land within Egypt's mega-projects to cultivate strategic crops for domestic needs and high-value crops for export, utilizing advanced water management technologies."
+    takeaways: ["Focuses on large-scale land acquisition with a $400M investment.", "Develops land within Egypt's mega-projects.", "Cultivates strategic crops for domestic needs and high-value crops for export.", "Utilizes advanced water management technologies."]
   },
   {
     id: '02',
@@ -18,7 +18,7 @@ const pillarContent = [
     description: 'Pioneering a state-of-the-art agritech ecosystem to address water and land scarcity, ensuring year-round production and national food security.',
     image: 'https://placehold.co/1200x800',
     imageHint: 'vertical farm interior',
-    summary: "Pillar 2 dedicates $300M to Agritech and Vertical Farming. It aims to establish an innovative ecosystem to overcome water and land constraints through technologies like hydroponics and aeroponics, ensuring continuous, climate-independent food production."
+    takeaways: ["Dedicates $300M to Agritech and Vertical Farming.", "Overcomes water and land constraints with new technologies.", "Employs hydroponics and aeroponics.", "Ensures continuous, climate-independent food production."]
   },
   {
     id: '03',
@@ -27,11 +27,11 @@ const pillarContent = [
     description: 'Transforming raw output into high-value products (concentrates, IQF, freeze-dried) for lucrative global export markets.',
     image: 'https://placehold.co/1200x800',
     imageHint: 'freeze-dried fruit macro',
-    summary: "Pillar 3 allocates $300M for Advanced Agri-Production and Industrial Processing. This involves building a world-class facility to convert raw produce into high-value goods like concentrates and freeze-dried products, targeting over 80% for export to capture high margins."
+    takeaways: ["Allocates $300M for advanced processing.", "Builds a world-class facility to create high-value goods.", "Targets over 80% of products for export markets.", "Aims to capture high margins with value-added products."]
   },
 ];
 
-function PillarCard({ id, title, investment, description, image, imageHint, summary, isLast = false }: typeof pillarContent[0] & { isLast?: boolean }) {
+function PillarCard({ id, title, investment, description, image, imageHint, takeaways, isLast = false }: typeof pillarContent[0] & { isLast?: boolean }) {
   return (
     <div className="sticky top-0 h-screen w-full bg-white text-black flex flex-col overflow-hidden">
       <div className="container mx-auto px-4 flex-grow flex flex-col md:flex-row items-center gap-8 md:gap-16 py-16">
@@ -47,7 +47,7 @@ function PillarCard({ id, title, investment, description, image, imageHint, summ
           <Image src={image} data-ai-hint={imageHint} alt={title} fill className="object-cover rounded-lg shadow-2xl" />
         </div>
       </div>
-      <AiSummary contentToSummarize={summary} className="absolute top-4 right-4 text-black/50 hover:text-black hover:bg-black/10" />
+      <KeyTakeaways takeaways={takeaways} className="absolute top-4 right-4 text-black/50 hover:text-black hover:bg-black/10" />
     </div>
   )
 }

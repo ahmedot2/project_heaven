@@ -5,11 +5,14 @@ import { useOnScreen } from '@/hooks/use-on-screen';
 import { FinancialsChart } from '@/components/financials-chart';
 import { AnimatedCounter } from '@/components/animated-counter';
 import { cn } from '@/lib/utils';
-import { AiSummary } from '@/components/ai-summary';
+import { KeyTakeaways } from '@/components/key-takeaways';
 
-const contentToSummarize = `
-The $1 Billion USD investment will be allocated as specified across the three pillars. The integrated nature of the project creates a diversified and resilient revenue model. Revenue streams come from sales of strategic crops, premium fresh produce, and high-margin processed goods for export. We project a full payback period of 7-9 years with an estimated annual ROI of 12-15% once full operational capacity is achieved.
-`;
+const takeaways = [
+  "The project is a $1 Billion USD investment.",
+  "Revenue comes from strategic crops, premium produce, and processed goods.",
+  "Projected payback period is 7-9 years.",
+  "Estimated annual ROI is 12-15% at full capacity.",
+];
 
 export function FinancialsSection() {
   const ref = useRef<HTMLDivElement>(null);
@@ -23,7 +26,7 @@ export function FinancialsSection() {
         isVisible ? "opacity-100" : "opacity-0"
       )}
     >
-      <AiSummary contentToSummarize={contentToSummarize} className="absolute top-4 right-4 text-white/50 hover:text-white hover:bg-white/10" />
+      <KeyTakeaways takeaways={takeaways} className="absolute top-4 right-4 text-white/50 hover:text-white hover:bg-white/10" />
       <div className="container mx-auto px-4">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
           <div className="text-center md:text-left">

@@ -1,13 +1,16 @@
-import { AiSummary } from '@/components/ai-summary';
+import { KeyTakeaways } from '@/components/key-takeaways';
 
-const contentToSummarize = `
-Project HEAVEN represents a singular opportunity for the Qatar Investment Authority to make a strategic, high-impact investment that offers exceptional financial returns and profound geopolitical value. This is more than an agricultural project; it is the creation of a fully integrated, technology-driven food ecosystem. By undertaking this venture, QIA will cement Qatar's role as a key enabler of regional stability, technological advancement, and sustainable economic growth.
-`;
+const takeaways = [
+  "This is a strategic, high-impact investment for the Qatar Investment Authority.",
+  "The project promises exceptional financial returns and geopolitical value.",
+  "It establishes a fully integrated, technology-driven food ecosystem.",
+  "The Ark is prepared to lead this transformative project.",
+];
 
 export function ConclusionSection() {
   return (
     <section className="relative h-screen min-h-[700px] w-full bg-black text-white flex flex-col items-center justify-center p-4">
-      <AiSummary contentToSummarize={contentToSummarize} className="absolute top-4 right-4 text-white/50 hover:text-white hover:bg-white/10" />
+      <KeyTakeaways takeaways={takeaways} className="absolute top-4 right-4 text-white/50 hover:text-white hover:bg-white/10" />
       
       <div className="text-center">
         <h1 className="font-headline text-6xl md:text-8xl lg:text-9xl font-black uppercase tracking-tighter text-balance">

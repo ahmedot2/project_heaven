@@ -4,11 +4,14 @@ import { useRef } from 'react';
 import { useOnScreen } from '@/hooks/use-on-screen';
 import { AnimatedCounter } from '@/components/animated-counter';
 import { cn } from '@/lib/utils';
-import { AiSummary } from '@/components/ai-summary';
+import { KeyTakeaways } from '@/components/key-takeaways';
 
-const contentToSummarize = `
-This proposal outlines a vertically integrated $1 Billion USD investment in Egypt's burgeoning agricultural sector, capitalizing on a unique confluence of demographic need and unprecedented government commitment. Egypt's rapidly growing population, projected to exceed 150 million by 2050, combined with the government's unprecedented commitment to agricultural modernization through its "Vision 2030" and land reclamation mega-projects, presents a compelling and de-risked investment landscape.
-`;
+const takeaways = [
+  "This is a vertically integrated $1B USD investment in Egypt's agriculture.",
+  "Egypt's population is projected to exceed 150 million by 2050.",
+  "The government shows unprecedented commitment via 'Vision 2030'.",
+  "The investment landscape is compelling and de-risked.",
+];
 
 function Infographic({ value, prefix = '', text }: { value: number; prefix?: string; text: string }) {
   const ref = useRef<HTMLDivElement>(null);
@@ -36,7 +39,7 @@ export function OpportunitySection() {
 
   return (
     <section className="relative bg-white text-black py-24 md:py-32">
-      <AiSummary contentToSummarize={contentToSummarize} className="absolute top-4 right-4 text-black/50 hover:text-black hover:bg-black/10" />
+      <KeyTakeaways takeaways={takeaways} className="absolute top-4 right-4 text-black/50 hover:text-black hover:bg-black/10" />
       <div className="container mx-auto px-4">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-16">
           <div className="md:col-span-1">

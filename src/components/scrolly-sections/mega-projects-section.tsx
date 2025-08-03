@@ -3,14 +3,14 @@
 import { useState, useEffect, useRef } from 'react';
 import Image from 'next/image';
 import { cn } from '@/lib/utils';
-import { AiSummary } from '@/components/ai-summary';
+import { KeyTakeaways } from '@/components/key-takeaways';
 
-const contentToSummarize = `
-The government's strategy is manifested in several ambitious mega-projects that create tangible, large-scale investment opportunities.
-The New Delta Project: A flagship initiative aiming to reclaim 2.2 million feddans (9,240 sq km) of desert land.
-The Toshka Project: Located in southern Egypt, this project aims to develop up to 1 million feddans, leveraging water from Lake Nasser and the vast Nubian Sandstone Aquifer.
-Greenhouse Mega-Project: This initiative, which includes establishing over 10,000 greenhouses on 100,000 hectares, signals a decisive government-led shift towards protected agriculture.
-`;
+const takeaways = [
+  "Government mega-projects create large-scale investment opportunities.",
+  "The New Delta Project aims to reclaim 2.2 million feddans.",
+  "The Toshka Project will develop up to 1 million feddans.",
+  "A major initiative focuses on building over 10,000 greenhouses.",
+];
 
 const slides = [
   {
@@ -79,7 +79,7 @@ export function MegaProjectsSection() {
         ))}
         <div className="absolute inset-0 bg-black/60" />
 
-        <AiSummary contentToSummarize={contentToSummarize} className="absolute top-4 right-4 text-white/50 hover:text-white hover:bg-white/10" />
+        <KeyTakeaways takeaways={takeaways} className="absolute top-4 right-4 text-white/50 hover:text-white hover:bg-white/10" />
 
         <div className="relative z-10 text-center p-8 max-w-3xl">
           <div className="relative h-24">
