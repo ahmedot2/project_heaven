@@ -2,19 +2,22 @@
 
 import { useEffect, useState, type RefObject } from 'react';
 
+// Redefined options to make triggerOnce optional and default to false if not provided
 export function useOnScreen(
   ref: RefObject<Element>,
-  options: IntersectionObserverInit = { threshold: 0.1, triggerOnce: true }
+  options: IntersectionObserverInit & { triggerOnce?: boolean } = { threshold: 0.1 }
 ): boolean {
   const [isIntersecting, setIntersecting] = useState(false);
+  const triggerOnce = options.triggerOnce ?? true; // Default triggerOnce to true if not specified
 
   useEffect(() => {
     const observer = new IntersectionObserver(([entry]) => {
-      if (entry.isIntersecting) {
-        setIntersecting(true);
-        if (options.triggerOnce) {
-          observer.unobserve(entry.target);
-        }
+      // Set intersecting state based on whether the element is on screen
+      setIntersecting(entry.isIntersecting);
+      
+      // If the element is intersecting and we should only trigger once, unobserve
+      if (entry.isIntersecting && triggerOnce) {
+        observer.unobserve(entry.target);
       }
     }, options);
 
@@ -28,7 +31,7 @@ export function useOnScreen(
         observer.unobserve(currentRef);
       }
     };
-  }, [ref, options]);
+  }, [ref, options, triggerOnce]); // Add triggerOnce to dependency array
 
   return isIntersecting;
 }

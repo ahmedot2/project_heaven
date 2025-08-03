@@ -8,25 +8,32 @@ import { KeyTakeaways } from '@/components/key-takeaways';
 
 const takeaways = [
   "This is a vertically integrated $1B USD investment in Egypt's agriculture.",
-  "Egypt's population is projected to exceed 150 million by 2050.",
-  "The government shows unprecedented commitment via 'Vision 2030'.",
-  "The investment landscape is compelling and de-risked.",
+  "Egypt's population is projected to exceed 150 million by 2050, signaling massive domestic demand.",
+  "Unprecedented government commitment de-risks the investment.",
+  "Egypt is a proven agricultural exporter, and this project targets a lucrative >$74B global market.",
+];
+
+const infographicsData = [
+  { value: 150000000, text: "Projected Population by 2050" },
+  { value: 3700000000, prefix: "$", text: "Annual Government Agricultural Investment" },
+  { value: 10600000000, prefix: "$", text: "Egypt's Annual Agricultural Export Value" },
+  { value: 74200000000, prefix: "$", text: "Global Market for High-Value Processed Foods" },
 ];
 
 function Infographic({ value, prefix = '', text }: { value: number; prefix?: string; text: string }) {
   const ref = useRef<HTMLDivElement>(null);
-  const isVisible = useOnScreen(ref);
+  const isVisible = useOnScreen(ref, { threshold: 0.5, triggerOnce: false });
 
   return (
     <div
       ref={ref}
       className={cn(
-        "transition-all duration-1000 ease-out",
-        isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"
+        "transition-all duration-1000 ease-out h-screen flex flex-col justify-center",
+        isVisible ? "opacity-100 scale-100" : "opacity-0 scale-95"
       )}
     >
       <div className="font-headline text-6xl md:text-8xl lg:text-9xl font-black tracking-tighter text-black">
-        <AnimatedCounter targetValue={value} prefix={prefix} />
+        <AnimatedCounter targetValue={value} prefix={prefix} duration={isVisible ? 2000 : 0} />
       </div>
       <p className="mt-2 text-base md:text-lg text-black/60 font-medium">{text}</p>
     </div>
@@ -35,7 +42,7 @@ function Infographic({ value, prefix = '', text }: { value: number; prefix?: str
 
 export function OpportunitySection() {
   const textRef = useRef<HTMLParagraphElement>(null);
-  const isTextVisible = useOnScreen(textRef);
+  const isTextVisible = useOnScreen(textRef, { threshold: 0.5 });
 
   return (
     <section className="relative bg-white text-black py-24 md:py-32">
@@ -49,19 +56,22 @@ export function OpportunitySection() {
               Opportunity
             </h2>
           </div>
-          <div className="md:col-span-2 space-y-24">
-            <Infographic value={150000000} text="Projected Population by 2050" />
-            <Infographic value={3700000000} prefix="$" text="Government Investment in Agriculture (FY 2023/24)" />
+          <div className="md:col-span-2">
+            {infographicsData.map((data, index) => (
+              <Infographic key={index} {...data} />
+            ))}
             
-            <p
-              ref={textRef}
-              className={cn(
-                "text-2xl md:text-3xl font-medium leading-snug text-black/80 max-w-3xl text-balance transition-opacity duration-1000",
-                isTextVisible ? "opacity-100" : "opacity-0"
-              )}
-            >
-              This proposal outlines a vertically integrated $1 Billion USD investment... capitalizing on a unique confluence of demographic need and unprecedented government commitment.
-            </p>
+            <div className="h-screen flex items-center">
+              <p
+                ref={textRef}
+                className={cn(
+                  "text-2xl md:text-3xl font-medium leading-snug text-black/80 max-w-3xl text-balance transition-opacity duration-1000",
+                  isTextVisible ? "opacity-100" : "opacity-0"
+                )}
+              >
+                This proposal outlines a vertically integrated $1 Billion USD investment... capitalizing on a unique confluence of domestic need, government commitment, and global market opportunity.
+              </p>
+            </div>
           </div>
         </div>
       </div>
