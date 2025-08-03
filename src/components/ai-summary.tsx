@@ -19,6 +19,8 @@ interface AiSummaryProps {
   className?: string;
 }
 
+const GENAI_DISABLED_MESSAGE = "AI features are disabled. Please provide a Gemini API key in the .env file to enable them.";
+
 export function AiSummary({ contentToSummarize, className }: AiSummaryProps) {
   const [summary, setSummary] = useState('');
   const [isLoading, setIsLoading] = useState(false);
@@ -34,7 +36,7 @@ export function AiSummary({ contentToSummarize, className }: AiSummaryProps) {
       const result = await summarizeContent(input);
       setSummary(result.summary);
     } catch (e) {
-      setError('Could not generate summary. Please try again.');
+      setError(GENAI_DISABLED_MESSAGE);
       console.error(e);
     } finally {
       setIsLoading(false);
