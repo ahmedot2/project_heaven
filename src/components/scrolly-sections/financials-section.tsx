@@ -36,12 +36,10 @@ export function FinancialsSection() {
             <p className="mt-6 text-xl md:text-2xl text-white/80 max-w-lg mx-auto md:mx-0 text-balance">
               We project a full payback period of{' '}
               <span className="text-accent font-bold">
-                <AnimatedCounter targetValue={7} duration={1500} />-
-                <AnimatedCounter targetValue={9} duration={1500} />
-              </span> years with an annual ROI of{' '}
+                <AnimatedCounter targetValue={7} duration={1500} />-<AnimatedCounter targetValue={9} duration={2000} /> years
+              </span> with an annual ROI of{' '}
               <span className="text-accent font-bold">
-                <AnimatedCounter targetValue={12} duration={1500} />-
-                <AnimatedCounter targetValue={15} duration={1500} />%
+                <AnimatedCounter targetValue={12} duration={2200} />-<AnimatedCounter targetValue={15} duration={2500} />%
               </span>.
             </p>
           </div>

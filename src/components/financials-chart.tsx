@@ -84,12 +84,9 @@ export function FinancialsChart() {
           </PieChart>
         </ChartContainer>
       </CardContent>
-      <CardFooter className="flex-col gap-2 text-sm">
+      <CardFooter className="flex-col gap-2 text-sm text-center">
         <div className="flex items-center font-medium leading-none text-white/80">
-          Projected 12-15% annual ROI <TrendingUp className="h-4 w-4 ml-2" />
-        </div>
-        <div className="leading-none text-white/60">
-          Payback period of 7-9 years
+          The $1 Billion USD fund is strategically allocated across three synergistic pillars to maximize returns and mitigate risk.
         </div>
       </CardFooter>
     </Card>

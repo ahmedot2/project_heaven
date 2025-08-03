@@ -16,21 +16,21 @@ const slides = [
   {
     id: 1,
     title: "The New Delta Project",
-    description: "Reclaiming 2.2 million feddans of desert land.",
+    description: "Reclaiming <strong>2.2 million feddans</strong> of desert land.",
     imageUrl: "https://placehold.co/1920x1080",
     imageHint: "satellite new delta"
   },
   {
     id: 2,
     title: "The Toshka Project",
-    description: "Leveraging the Nile to cultivate 1 million feddans.",
+    description: "Leveraging the Nile to cultivate <strong>1 million feddans</strong>.",
     imageUrl: "https://placehold.co/1920x1080",
     imageHint: "toshka project drone"
   },
   {
     id: 3,
     title: "Greenhouse Mega-Project",
-    description: "100,000 hectares dedicated to protected agriculture.",
+    description: "<strong>100,000 hectares</strong> dedicated to protected agriculture.",
     imageUrl: "https://placehold.co/1920x1080",
     imageHint: "greenhouse complex"
   },
@@ -97,9 +97,10 @@ export function MegaProjectsSection() {
                 <h2 className="font-headline text-4xl md:text-6xl font-black uppercase tracking-tighter text-balance">
                   {slide.title}
                 </h2>
-                <p className="mt-2 text-lg md:text-xl text-white/80">
-                  {slide.description}
-                </p>
+                <p 
+                  className="mt-2 text-lg md:text-xl text-white/80"
+                  dangerouslySetInnerHTML={{ __html: slide.description }}
+                />
               </div>
             ))}
           </div>
