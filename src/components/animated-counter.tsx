@@ -18,14 +18,19 @@ export function AnimatedCounter({
   prefix = '', 
   suffix = '' 
 }: AnimatedCounterProps) {
-  const [count, setCount] = useState(0);
+  const [count, setCount] = useState(targetValue); // Start with target to avoid flicker
   const ref = useRef<HTMLSpanElement>(null);
-  // We want the animation to re-trigger every time it comes on screen
   const isVisible = useOnScreen(ref, { threshold: 0.5, triggerOnce: false }); 
 
   useEffect(() => {
     if (isVisible) {
       let start = 0;
+      // If there's no duration, just set to target and don't animate.
+      if (duration === 0) {
+        setCount(targetValue);
+        return;
+      }
+      
       const end = targetValue;
       if (start === end) {
         setCount(end);
@@ -33,8 +38,7 @@ export function AnimatedCounter({
       };
 
       const totalFrames = Math.round(duration / (1000 / 60));
-      // Ensure increment is at least 1 to prevent infinite loops on small numbers
-      const increment = Math.max((end - start) / totalFrames, 1);
+      const increment = (end - start) / totalFrames;
 
       const timer = setInterval(() => {
         start += increment;
@@ -48,14 +52,17 @@ export function AnimatedCounter({
 
       return () => clearInterval(timer);
     } else {
-      // Reset count when not visible
+      // When not visible, reset to 0 to prepare for next animation
       setCount(0);
     }
   }, [isVisible, targetValue, duration]);
   
+  // Format with commas if it's a whole number
+  const formattedCount = Number.isInteger(count) ? count.toLocaleString() : count.toFixed(1);
+
   return (
     <span ref={ref} className={className}>
-      {prefix}{count.toLocaleString()}{suffix}
+      {prefix}{formattedCount}{suffix}
     </span>
   );
 }

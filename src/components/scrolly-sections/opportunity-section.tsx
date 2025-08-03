@@ -14,13 +14,13 @@ const takeaways = [
 ];
 
 const infographicsData = [
-  { value: 150000000, text: "Projected Population by 2050" },
-  { value: 3700000000, prefix: "$", text: "Annual Government Agricultural Investment" },
-  { value: 10600000000, prefix: "$", text: "Egypt's Annual Agricultural Export Value" },
-  { value: 74200000000, prefix: "$", text: "Global Market for High-Value Processed Foods" },
+  { value: 150, suffix: " Million", text: "Projected Population by 2050" },
+  { value: 3.7, prefix: "$", suffix: " Billion", text: "Annual Government Agricultural Investment" },
+  { value: 10.6, prefix: "$", suffix: " Billion", text: "Egypt's Annual Agricultural Export Value" },
+  { value: 74.2, prefix: "$", suffix: " Billion", text: "Global Market for High-Value Processed Foods" },
 ];
 
-function Infographic({ value, prefix = '', text }: { value: number; prefix?: string; text: string }) {
+function Infographic({ value, prefix = '', suffix = '', text }: { value: number; prefix?: string; suffix?: string; text: string }) {
   const ref = useRef<HTMLDivElement>(null);
   const isVisible = useOnScreen(ref, { threshold: 0.5, triggerOnce: false });
 
@@ -33,7 +33,12 @@ function Infographic({ value, prefix = '', text }: { value: number; prefix?: str
       )}
     >
       <div className="font-headline text-6xl md:text-8xl lg:text-9xl font-black tracking-tighter text-black">
-        <AnimatedCounter targetValue={value} prefix={prefix} duration={isVisible ? 2000 : 0} />
+        <AnimatedCounter 
+          targetValue={value} 
+          prefix={prefix} 
+          suffix={suffix}
+          duration={isVisible ? 2000 : 0}
+        />
       </div>
       <p className="mt-2 text-base md:text-lg text-black/60 font-medium">{text}</p>
     </div>
