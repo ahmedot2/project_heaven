@@ -3,17 +3,19 @@ import { ArrowDown } from 'lucide-react';
 export function HeroSection() {
   return (
     <section className="h-screen min-h-[600px] w-full bg-black text-white flex flex-col relative overflow-hidden">
-      <video
-        src="/hero-background-video.mp4"
-        autoPlay
-        loop
-        muted
-        playsInline
-        className="absolute top-1/2 left-1/2 w-full h-full min-w-full min-h-full object-cover -translate-x-1/2 -translate-y-1/2 z-0"
-      />
-      <div className="absolute inset-0 bg-gradient-to-t from-black via-black/60 to-transparent" />
+      <div className="absolute top-0 left-0 w-full h-full z-0">
+        <video
+          src="/hero-background-video.mp4"
+          autoPlay
+          loop
+          muted
+          playsInline
+          className="w-full h-full object-cover"
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-black via-black/60 to-transparent" />
+      </div>
       
-      <div className="font-code text-sm absolute top-4 left-4 md:top-8 md:left-8 uppercase tracking-widest text-white/70">
+      <div className="font-code text-sm absolute top-4 left-4 md:top-8 md:left-8 uppercase tracking-widest text-white/70 z-10">
         THE ARK / 2025
       </div>
 
