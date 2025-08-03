@@ -50,11 +50,16 @@ export function OpportunitySection() {
       <div className="container mx-auto px-4">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-16">
           <div className="md:col-span-1">
-            <h2 className="sticky top-24 font-headline text-4xl md:text-6xl font-black uppercase tracking-tighter">
-              The
-              <br />
-              Opportunity
-            </h2>
+            <div className="sticky top-24">
+              <h2 className="font-headline text-4xl md:text-6xl font-black uppercase tracking-tighter">
+                The
+                <br />
+                Opportunity
+              </h2>
+              <p className="mt-4 text-xl text-accent font-semibold text-balance">
+                A $1 Billion Strategic Investment in Egypt&apos;s Agricultural Future
+              </p>
+            </div>
           </div>
           <div className="md:col-span-2">
             {infographicsData.map((data, index) => (

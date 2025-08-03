@@ -28,9 +28,6 @@ export function HeroSection() {
             <span className="font-body text-lg md:text-2xl text-white/60 uppercase tracking-widest relative -top-2 md:-top-4">Project</span>
             <span className="font-headline text-5xl md:text-8xl lg:text-9xl font-black uppercase tracking-tighter">HEAVEN</span>
           </h1>
-          <h2 className="mt-4 max-w-2xl font-body text-lg md:text-2xl text-white/80 text-balance">
-            A $1 Billion Strategic Investment in Egypt&apos;s Agricultural Future
-          </h2>
         </div>
 
         <div className="relative flex justify-center items-center p-8">
