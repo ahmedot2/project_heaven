@@ -20,18 +20,21 @@ export function AnimatedCounter({
 }: AnimatedCounterProps) {
   const [count, setCount] = useState(0);
   const ref = useRef<HTMLSpanElement>(null);
-  const isVisible = useOnScreen(ref);
-  const [hasAnimated, setHasAnimated] = useState(false);
+  // We want the animation to re-trigger every time it comes on screen
+  const isVisible = useOnScreen(ref, { threshold: 0.5, triggerOnce: false }); 
 
   useEffect(() => {
-    if (isVisible && !hasAnimated) {
-      setHasAnimated(true);
+    if (isVisible) {
       let start = 0;
       const end = targetValue;
-      if (start === end) return;
+      if (start === end) {
+        setCount(end);
+        return;
+      };
 
       const totalFrames = Math.round(duration / (1000 / 60));
-      const increment = (end - start) / totalFrames;
+      // Ensure increment is at least 1 to prevent infinite loops on small numbers
+      const increment = Math.max((end - start) / totalFrames, 1);
 
       const timer = setInterval(() => {
         start += increment;
@@ -44,14 +47,15 @@ export function AnimatedCounter({
       }, 16);
 
       return () => clearInterval(timer);
+    } else {
+      // Reset count when not visible
+      setCount(0);
     }
-  }, [isVisible, hasAnimated, targetValue, duration]);
+  }, [isVisible, targetValue, duration]);
   
-  const displayValue = isVisible ? count : 0;
-
   return (
     <span ref={ref} className={className}>
-      {prefix}{displayValue.toLocaleString()}{suffix}
+      {prefix}{count.toLocaleString()}{suffix}
     </span>
   );
 }
