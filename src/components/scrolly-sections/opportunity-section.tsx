@@ -71,7 +71,7 @@ export function OpportunitySection() {
           <h2 className="font-headline text-5xl md:text-7xl font-black uppercase tracking-tighter">
             The Opportunity
           </h2>
-          <p className="mt-4 font-code text-lg md:text-xl text-accent text-balance">
+          <p className="mt-8 font-code text-xl md:text-2xl text-accent text-balance">
             A $1 Billion Strategic Investment in Egypt&apos;s Agricultural Future
           </p>
         </div>
