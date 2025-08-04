@@ -63,7 +63,7 @@ export function OpportunitySection() {
 
   return (
     <section className="relative bg-white text-black">
-      <KeyTakeaways takeaways={takeaways} className="absolute top-4 right-4 text-black/50 hover:text-black hover:bg-black/10 z-20 animate-pulse-glow" />
+      <KeyTakeaways takeaways={takeaways} className="absolute top-4 right-4 text-black/50 hover:text-black hover:bg-black/10 z-20" />
       
       {/* Constrained Title Section */}
       <div className="container mx-auto px-4 py-24 md:py-32">

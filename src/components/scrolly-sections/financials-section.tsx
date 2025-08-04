@@ -26,7 +26,7 @@ export function FinancialsSection() {
         isVisible ? "opacity-100" : "opacity-0"
       )}
     >
-      <KeyTakeaways takeaways={takeaways} className="absolute top-4 right-4 text-white/50 hover:text-white hover:bg-white/10 animate-pulse-glow" />
+      <KeyTakeaways takeaways={takeaways} className="absolute top-4 right-4 text-white/50 hover:text-white hover:bg-white/10" />
       <div className="container mx-auto px-4">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
           <div className="text-center md:text-left">

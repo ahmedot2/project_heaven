@@ -51,7 +51,7 @@ function PillarCard({ id, title, investment, description, outcome, image, imageH
           <Image src={image} data-ai-hint={imageHint} alt={title} fill className="object-cover rounded-lg shadow-2xl" />
         </div>
       </div>
-      <KeyTakeaways takeaways={takeaways} className="absolute top-4 right-4 text-black/50 hover:text-black hover:bg-black/10 animate-pulse-glow" />
+      <KeyTakeaways takeaways={takeaways} className="absolute top-4 right-4 text-black/50 hover:text-black hover:bg-black/10" />
     </div>
   )
 }

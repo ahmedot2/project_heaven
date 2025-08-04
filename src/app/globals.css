@@ -94,10 +94,10 @@ body {
   
   @keyframes pulse-glow {
     0%, 100% {
-      box-shadow: 0 0 0 0px rgba(250, 204, 21, 0.4);
+      filter: drop-shadow(0 0 3px rgba(250, 204, 21, 0.8));
     }
     50% {
-      box-shadow: 0 0 0 8px rgba(250, 204, 21, 0);
+      filter: drop-shadow(0 0 6px rgba(250, 204, 21, 0.8));
     }
   }
 

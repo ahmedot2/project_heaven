@@ -79,7 +79,7 @@ export function MegaProjectsSection() {
         ))}
         <div className="absolute inset-0 bg-black/60" />
 
-        <KeyTakeaways takeaways={takeaways} className="absolute top-4 right-4 text-white/50 hover:text-white hover:bg-white/10 animate-pulse-glow" />
+        <KeyTakeaways takeaways={takeaways} className="absolute top-4 right-4 text-white/50 hover:text-white hover:bg-white/10" />
 
         <div className="relative z-10 text-center p-8 max-w-3xl">
           <div className="relative h-24">

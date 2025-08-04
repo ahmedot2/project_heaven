@@ -10,7 +10,7 @@ const takeaways = [
 export function ConclusionSection() {
   return (
     <section className="relative h-screen min-h-[700px] w-full bg-black text-white flex flex-col items-center justify-center p-4">
-      <KeyTakeaways takeaways={takeaways} className="absolute top-4 right-4 text-white/50 hover:text-white hover:bg-white/10 animate-pulse-glow" />
+      <KeyTakeaways takeaways={takeaways} className="absolute top-4 right-4 text-white/50 hover:text-white hover:bg-white/10" />
       
       <div className="text-center">
         <h1 className="font-headline text-6xl md:text-8xl lg:text-9xl font-black uppercase tracking-tighter text-balance">
