@@ -67,18 +67,18 @@ export function OpportunitySection() {
       
       {/* Constrained Title Section */}
       <div className="container mx-auto px-4 py-24 md:py-32">
-        <div className="text-center max-w-3xl mx-auto">
+        <div className="text-left max-w-full">
           <h2 className="font-headline text-5xl md:text-7xl font-black uppercase tracking-tighter">
             The Opportunity
           </h2>
-          <p className="mt-4 text-xl md:text-2xl text-accent font-semibold text-balance">
+          <p className="mt-4 font-code text-lg md:text-xl text-accent text-balance">
             A $1 Billion Strategic Investment in Egypt&apos;s Agricultural Future
           </p>
         </div>
       </div>
 
       {/* Full-bleed Infographics Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-2">
+      <div className="grid grid-cols-1 md:grid-cols-2 w-full">
         {infographicsData.map((data, index) => (
           <InfographicCard key={index} {...data} />
         ))}
