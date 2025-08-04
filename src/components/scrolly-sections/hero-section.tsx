@@ -53,7 +53,7 @@ export function HeroSection() {
           <div className="flex flex-col items-center justify-center flex-grow text-center px-4">
             <h1 className="flex items-center justify-center gap-x-1 md:gap-x-2">
               <span className="font-body text-lg md:text-2xl text-white/60 uppercase tracking-widest relative -top-2 md:-top-4">Project</span>
-              <span className="font-headline text-5xl md:text-8xl lg:text-9xl font-black uppercase tracking-tighter">HEAVEN</span>
+              <span className="font-headline text-6xl md:text-9xl lg:text-[10rem] font-black uppercase tracking-tighter text-neutral-100">HEAVEN</span>
             </h1>
           </div>
 
