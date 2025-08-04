@@ -29,7 +29,7 @@ function InfographicCard({ value, prefix = '', suffix = '', text, imageUrl, imag
     <div
       ref={ref}
       className={cn(
-        "relative aspect-square w-full overflow-hidden rounded-lg shadow-2xl transition-all duration-1000 ease-out",
+        "relative aspect-square w-full overflow-hidden transition-all duration-1000 ease-out",
         isVisible ? "opacity-100 scale-100" : "opacity-0 scale-95"
       )}
     >
@@ -63,10 +63,10 @@ export function OpportunitySection() {
 
   return (
     <section className="relative bg-white text-black py-24 md:py-32">
-      <KeyTakeaways takeaways={takeaways} className="absolute top-4 right-4 text-black/50 hover:text-black hover:bg-black/10" />
+      <KeyTakeaways takeaways={takeaways} className="absolute top-4 right-4 text-black/50 hover:text-black hover:bg-black/10 z-20" />
+      
+      {/* Constrained Title Section */}
       <div className="container mx-auto px-4">
-        
-        {/* Title Section */}
         <div className="text-center max-w-3xl mx-auto mb-16 md:mb-24">
           <h2 className="font-headline text-5xl md:text-7xl font-black uppercase tracking-tighter">
             The Opportunity
@@ -75,15 +75,17 @@ export function OpportunitySection() {
             A $1 Billion Strategic Investment in Egypt&apos;s Agricultural Future
           </p>
         </div>
+      </div>
 
-        {/* Infographics Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12 max-w-5xl mx-auto">
-          {infographicsData.map((data, index) => (
-            <InfographicCard key={index} {...data} />
-          ))}
-        </div>
-        
-        {/* Concluding Text */}
+      {/* Full-bleed Infographics Grid */}
+      <div className="grid grid-cols-1 md:grid-cols-2">
+        {infographicsData.map((data, index) => (
+          <InfographicCard key={index} {...data} />
+        ))}
+      </div>
+      
+      {/* Constrained Concluding Text */}
+      <div className="container mx-auto px-4">
         <div className="flex justify-center mt-16 md:mt-24">
           <p
             ref={textRef}
