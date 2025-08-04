@@ -29,7 +29,7 @@ export function KeyTakeaways({ takeaways, className }: KeyTakeawaysProps) {
           )}
           aria-label="Show Key Takeaways"
         >
-          <Lightbulb className="h-6 w-6 animate-pulse-glow" />
+          <Lightbulb className="h-6 w-6 text-yellow-400 animate-pulse-glow" />
         </Button>
       </DialogTrigger>
       <DialogContent className="sm:max-w-lg bg-background border-foreground/20 text-foreground">
