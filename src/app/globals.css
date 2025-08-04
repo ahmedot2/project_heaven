@@ -94,10 +94,10 @@ body {
   
   @keyframes pulse-glow {
     0%, 100% {
-      box-shadow: 0 0 0 0px hsl(var(--accent) / 0.4);
+      box-shadow: 0 0 0 0px rgba(250, 204, 21, 0.4);
     }
     50% {
-      box-shadow: 0 0 0 8px hsl(var(--accent) / 0);
+      box-shadow: 0 0 0 8px rgba(250, 204, 21, 0);
     }
   }
 
