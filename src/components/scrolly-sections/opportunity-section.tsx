@@ -62,12 +62,12 @@ export function OpportunitySection() {
   const isTextVisible = useOnScreen(textRef, { threshold: 0.5 });
 
   return (
-    <section className="relative bg-white text-black py-24 md:py-32">
-      <KeyTakeaways takeaways={takeaways} className="absolute top-4 right-4 text-black/50 hover:text-black hover:bg-black/10 z-20" />
+    <section className="relative bg-white text-black">
+      <KeyTakeaways takeaways={takeaways} className="absolute top-4 right-4 text-black/50 hover:text-black hover:bg-black/10 z-20 animate-pulse-glow" />
       
       {/* Constrained Title Section */}
-      <div className="container mx-auto px-4">
-        <div className="text-center max-w-3xl mx-auto mb-16 md:mb-24">
+      <div className="container mx-auto px-4 py-24 md:py-32">
+        <div className="text-center max-w-3xl mx-auto">
           <h2 className="font-headline text-5xl md:text-7xl font-black uppercase tracking-tighter">
             The Opportunity
           </h2>
@@ -85,8 +85,8 @@ export function OpportunitySection() {
       </div>
       
       {/* Constrained Concluding Text */}
-      <div className="container mx-auto px-4">
-        <div className="flex justify-center mt-16 md:mt-24">
+      <div className="container mx-auto px-4 py-24 md:py-32">
+        <div className="flex justify-center">
           <p
             ref={textRef}
             className={cn(

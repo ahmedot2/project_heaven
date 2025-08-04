@@ -1,6 +1,6 @@
 "use client";
 
-import { Info } from 'lucide-react';
+import { Lightbulb } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import {
   Dialog,
@@ -9,6 +9,7 @@ import {
   DialogTitle,
   DialogTrigger,
 } from '@/components/ui/dialog';
+import { cn } from '@/lib/utils';
 
 interface KeyTakeawaysProps {
   takeaways: string[];
@@ -22,16 +23,16 @@ export function KeyTakeaways({ takeaways, className }: KeyTakeawaysProps) {
         <Button 
           variant="ghost" 
           size="icon" 
-          className={className}
+          className={cn("rounded-full", className)}
           aria-label="Show Key Takeaways"
         >
-          <Info className="h-6 w-6" />
+          <Lightbulb className="h-6 w-6" />
         </Button>
       </DialogTrigger>
       <DialogContent className="sm:max-w-lg bg-background border-foreground/20 text-foreground">
         <DialogHeader>
           <DialogTitle className="text-accent font-headline uppercase tracking-tight flex items-center gap-2">
-            <Info className="h-5 w-5" />
+            <Lightbulb className="h-5 w-5" />
             Key Takeaways
           </DialogTitle>
         </DialogHeader>

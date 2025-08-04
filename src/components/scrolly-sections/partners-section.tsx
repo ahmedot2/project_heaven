@@ -29,7 +29,7 @@ export function PartnersSection() {
 
   return (
     <section ref={ref} className="relative bg-white text-black py-24 md:py-32">
-       <KeyTakeaways takeaways={takeaways} className="absolute top-4 right-4 text-black/50 hover:text-black hover:bg-black/10" />
+       <KeyTakeaways takeaways={takeaways} className="absolute top-4 right-4 text-black/50 hover:text-black hover:bg-black/10 animate-pulse-glow" />
       <div className="container mx-auto px-4 text-center">
         <h2 className="font-headline text-5xl md:text-7xl font-black uppercase tracking-tighter">
           Strategic Partnerships
