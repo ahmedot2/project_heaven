@@ -23,7 +23,10 @@ export function KeyTakeaways({ takeaways, className }: KeyTakeawaysProps) {
         <Button 
           variant="ghost" 
           size="icon" 
-          className={cn("rounded-full", className)}
+          className={cn(
+            "rounded-full h-10 w-10 flex items-center justify-center",
+            className
+          )}
           aria-label="Show Key Takeaways"
         >
           <Lightbulb className="h-6 w-6 animate-pulse-glow" />
