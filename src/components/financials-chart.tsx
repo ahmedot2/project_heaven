@@ -1,30 +1,20 @@
 "use client"
 
 import * as React from "react"
-import { Pie, PieChart, Cell } from "recharts"
-import { TrendingUp } from "lucide-react"
+import { Pie, PieChart, Cell, Label } from "recharts"
 
 import {
   ChartConfig,
   ChartContainer,
-  ChartTooltip,
-  ChartTooltipContent,
 } from "@/components/ui/chart"
 import {
   Card,
   CardContent,
   CardDescription,
-  CardFooter,
   CardHeader,
   CardTitle,
 } from "@/components/ui/card"
 import { useOnScreen } from "@/hooks/use-on-screen"
-
-const chartData = [
-  { pillar: "Land & Farming", value: 400, color: "hsl(var(--chart-1))" },
-  { pillar: "Agritech & Vertical Farming", value: 300, color: "hsl(var(--chart-2))" },
-  { pillar: "Processing & Export", value: 300, color: "hsl(var(--chart-3))" },
-]
 
 const chartConfig = {
   value: {
@@ -44,51 +34,66 @@ const chartConfig = {
   },
 } satisfies ChartConfig
 
-export function FinancialsChart() {
+const mutedColor = "hsl(137 6% 30%)"; 
+const highlightColor = "hsl(137 47% 49%)";
+
+interface FinancialsChartProps {
+  data: any[];
+  activePillar: string | null;
+}
+
+export function FinancialsChart({ data, activePillar }: FinancialsChartProps) {
   const ref = React.useRef<HTMLDivElement>(null);
   const isVisible = useOnScreen(ref);
-  
+
+  const activeData = activePillar ? data.find(item => item.pillar === activePillar) : null;
+  const totalValue = data.reduce((sum, item) => sum + item.value, 0);
+
   return (
-    <Card ref={ref} className="flex flex-col bg-transparent border-0 shadow-none text-white max-w-sm mx-auto">
-      <CardHeader className="items-center pb-0">
-        <CardTitle className="text-3xl font-headline uppercase tracking-tighter">Fund Allocation</CardTitle>
-        <CardDescription className="text-white/70">$1 Billion USD</CardDescription>
+    <Card ref={ref} className="flex flex-col bg-transparent border-0 shadow-none text-white w-[350px] h-[350px]">
+      <CardHeader className="items-center pb-0 z-10">
+        <CardTitle className="text-2xl font-headline uppercase tracking-tighter">Fund Allocation</CardTitle>
       </CardHeader>
       <CardContent className="flex-1 pb-0">
         <ChartContainer
           config={chartConfig}
-          className="mx-auto aspect-square h-[250px]"
+          className="mx-auto aspect-square h-[300px]"
         >
           <PieChart>
-            <ChartTooltip
-              cursor={false}
-              content={<ChartTooltipContent 
-                hideLabel 
-                formatter={(value, name) => [`$${value}M`, name]}
-              />}
-            />
             <Pie
-              data={chartData}
+              data={data}
               dataKey="value"
               nameKey="pillar"
-              innerRadius={60}
+              innerRadius={80}
+              outerRadius={isVisible ? 120 : 0}
               strokeWidth={5}
-              outerRadius={isVisible ? 100 : 0}
+              stroke="hsl(var(--background))"
               animationDuration={1500}
               animationEasing="ease-out"
             >
-               {chartData.map((entry) => (
-                <Cell key={`cell-${entry.pillar}`} fill={entry.color} />
+              {data.map((entry) => (
+                <Cell 
+                  key={`cell-${entry.pillar}`} 
+                  fill={activePillar === entry.pillar ? highlightColor : mutedColor} 
+                  className="transition-colors duration-300"
+                />
               ))}
+               <Label
+                  value={activeData ? activeData.pillar : `$${totalValue} Million`}
+                  position="center"
+                  dy={activeData ? -10 : -10}
+                  className="fill-white text-lg font-semibold"
+                />
+                <Label
+                  value={activeData ? `$${activeData.value}M (${activeData.percentage}%)` : 'USD'}
+                  position="center"
+                  dy={activeData ? 10 : 10}
+                  className="fill-white/80 text-sm"
+                />
             </Pie>
           </PieChart>
         </ChartContainer>
       </CardContent>
-      <CardFooter className="flex-col gap-2 text-sm text-center">
-        <div className="flex items-center font-medium leading-none text-white/80">
-          The $1 Billion USD fund is strategically allocated across three synergistic pillars to maximize returns and mitigate risk.
-        </div>
-      </CardFooter>
     </Card>
   )
 }
