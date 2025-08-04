@@ -23,14 +23,6 @@ export function ConclusionSection() {
           </p>
           
           <div className="mt-12 space-y-8">
-            <a 
-              href="/downloads/prospectus.pdf" 
-              className="inline-flex items-center gap-3 text-white/80 hover:text-white transition-colors group"
-            >
-              <Download className="h-5 w-5" />
-              <span className="font-code text-sm uppercase tracking-wider border-b border-transparent group-hover:border-white transition-all">Download Full Prospectus (PDF)</span>
-            </a>
-
             <div className="flex items-center gap-8">
               <a 
                 href="mailto:contact@the-ark.invest" 
