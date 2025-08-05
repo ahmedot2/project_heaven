@@ -12,19 +12,19 @@ const projects = [
   {
     title: "The New Delta Project",
     description: "Reclaiming <strong>2.2 million feddans</strong> of desert land.",
-    imageUrl: "https://placehold.co/1920x1080",
+    imageUrl: "/images/mega-project-delta.jpg",
     imageHint: "satellite new delta",
   },
   {
     title: "The Toshka Project",
     description: "Leveraging the Nile to cultivate <strong>1 million feddans</strong>.",
-    imageUrl: "https://placehold.co/1920x1080",
+    imageUrl: "/images/mega-project-toshka.jpg",
     imageHint: "toshka project aerial",
   },
   {
     title: "The Greenhouse Mega-Project",
     description: "<strong>100,000 hectares</strong> dedicated to protected agriculture.",
-    imageUrl: "https://placehold.co/1920x1080",
+    imageUrl: "/images/mega-project-greenhouse.jpg",
     imageHint: "vast greenhouses",
   },
 ];
