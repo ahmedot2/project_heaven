@@ -1,3 +1,4 @@
+
 'use client'
 
 import { useRef } from 'react';
@@ -15,10 +16,10 @@ const takeaways = [
 ];
 
 const infographicsData = [
-  { value: 150, suffix: " Million", text: "Projected Population by 2050", imageUrl: "https://placehold.co/600x600", imageHint: "crowd egypt" },
-  { value: 3.7, prefix: "$", suffix: " Billion", text: "Annual Government Agricultural Investment", imageUrl: "https://placehold.co/600x600", imageHint: "egyptian flag" },
-  { value: 10.6, prefix: "$", suffix: " Billion", text: "Egypt's Annual Agricultural Export Value", imageUrl: "https://placehold.co/600x600", imageHint: "container ship" },
-  { value: 74.2, prefix: "$", suffix: " Billion", text: "Global Market for High-Value Processed Foods", imageUrl: "https://placehold.co/600x600", imageHint: "supermarket produce" },
+  { value: 150, suffix: " Million", text: "Projected Population by 2050", imageUrl: "/images/opportunity-crowd.jpg", imageHint: "crowd egypt" },
+  { value: 3.7, prefix: "$", suffix: " Billion", text: "Annual Government Agricultural Investment", imageUrl: "/images/opportunity-flag.jpg", imageHint: "egyptian flag" },
+  { value: 10.6, prefix: "$", suffix: " Billion", text: "Egypt's Annual Agricultural Export Value", imageUrl: "/images/opportunity-ship.jpg", imageHint: "container ship" },
+  { value: 74.2, prefix: "$", suffix: " Billion", text: "Global Market for High-Value Processed Foods", imageUrl: "/images/opportunity-produce.jpg", imageHint: "supermarket produce" },
 ];
 
 function InfographicCard({ value, prefix = '', suffix = '', text, imageUrl, imageHint }: (typeof infographicsData)[0]) {
