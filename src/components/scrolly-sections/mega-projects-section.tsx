@@ -24,7 +24,7 @@ const projects = [
     focus: "Leveraging the nile",
     imageUrl: "/images/mega-project-toshka.jpg",
     imageHint: "toshka project aerial",
-    position: "right" as const,
+    position: "left" as const,
   },
   {
     title: "The Greenhouse Mega-Project",
