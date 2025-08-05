@@ -1,5 +1,6 @@
 import { KeyTakeaways } from '@/components/key-takeaways';
 import Image from 'next/image';
+import { cn } from '@/lib/utils';
 
 const takeaways = [
   "Government mega-projects create large-scale investment opportunities.",
@@ -11,44 +12,71 @@ const takeaways = [
 const projects = [
   {
     title: "The New Delta Project",
-    description: "Reclaiming <strong>2.2 million feddans</strong> of desert land.",
+    scale: "2.2 million feddans",
+    focus: "Strategic crop cultivation",
     imageUrl: "/images/mega-project-delta.jpg",
     imageHint: "satellite new delta",
+    position: "left" as const,
   },
   {
     title: "The Toshka Project",
-    description: "Leveraging the Nile to cultivate <strong>1 million feddans</strong>.",
+    scale: "1 million feddans",
+    focus: "Leveraging the nile",
     imageUrl: "/images/mega-project-toshka.jpg",
     imageHint: "toshka project aerial",
+    position: "right" as const,
   },
   {
     title: "The Greenhouse Mega-Project",
-    description: "<strong>100,000 hectares</strong> dedicated to protected agriculture.",
+    scale: "100,000 hectares",
+    focus: "Protected agriculture",
     imageUrl: "/images/mega-project-greenhouse.jpg",
     imageHint: "vast greenhouses",
+    position: "left" as const,
   },
 ];
 
-function ProjectHighlight({ title, description, imageUrl, imageHint }: (typeof projects)[0]) {
+function ProjectHighlight({ title, scale, focus, imageUrl, imageHint, position }: (typeof projects)[0]) {
+  const isLeft = position === 'left';
   return (
-    <div className="sticky top-0 h-screen w-full bg-black text-white flex flex-col items-center justify-center text-center p-8 overflow-hidden">
+    <div className="sticky top-0 h-screen w-full bg-black text-white flex flex-col overflow-hidden">
         <Image
           src={imageUrl}
           alt={title}
           data-ai-hint={imageHint}
           fill
-          className="object-cover z-0"
+          className="object-cover z-0 animate-ken-burns"
         />
-        <div className="absolute inset-0 bg-black/60 z-10" />
-      <div className="relative z-20">
-        <h2 
-          className="font-headline text-6xl md:text-8xl lg:text-9xl font-black uppercase tracking-tighter text-balance"
-          dangerouslySetInnerHTML={{ __html: title }}
+        <div 
+          className={cn(
+            "absolute inset-0 z-10",
+            isLeft 
+              ? "bg-gradient-to-r from-black/70 via-black/50 to-transparent" 
+              : "bg-gradient-to-l from-black/70 via-black/50 to-transparent"
+          )}
         />
-        <p 
-          className="mt-6 max-w-2xl text-xl md:text-2xl text-white/80 text-balance"
-          dangerouslySetInnerHTML={{ __html: description }}
-        />
+      <div className={cn(
+        "relative z-20 container mx-auto px-4 h-full flex flex-col",
+        isLeft ? "items-start text-left" : "items-end text-right"
+      )}>
+        <div className={cn(
+          "max-w-xl h-full flex flex-col justify-center",
+          isLeft ? "text-left" : "text-right"
+        )}>
+          <h2 className="font-headline text-6xl md:text-8xl lg:text-9xl font-black uppercase tracking-tighter text-balance">
+            {title}
+          </h2>
+          <div className="mt-8 border-t border-white/20 pt-6 space-y-4">
+            <div>
+              <p className="font-code text-base uppercase tracking-widest text-accent">Scale:</p>
+              <p className="text-xl md:text-2xl text-white/80 font-semibold">{scale}</p>
+            </div>
+            <div>
+              <p className="font-code text-base uppercase tracking-widest text-accent">Focus:</p>
+              <p className="text-xl md:text-2xl text-white/80 font-semibold">{focus}</p>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   );
