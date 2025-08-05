@@ -42,8 +42,8 @@ function InfographicCard({ value, prefix = '', suffix = '', text, imageUrl, imag
         className="object-cover transition-transform duration-1000 ease-out"
         style={{ transform: isVisible ? 'scale(1.05)' : 'scale(1.2)' }}
       />
-      <div className="absolute inset-0 bg-black/50" />
-      <div className="relative z-10 flex h-full flex-col justify-end p-6 md:p-8 text-white">
+      
+      <div className="relative z-10 flex h-full flex-col justify-end p-6 md:p-8 text-white bg-gradient-to-t from-black/70 via-black/50 to-transparent">
         <div className="font-headline text-5xl md:text-6xl font-black tracking-tighter text-white">
           <AnimatedCounter 
             targetValue={value} 
