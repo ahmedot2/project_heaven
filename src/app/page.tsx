@@ -1,5 +1,6 @@
 import { HeroSection } from '@/components/scrolly-sections/hero-section'
 import { OpportunitySection } from '@/components/scrolly-sections/opportunity-section'
+import { MegaProjectsTitleSection } from '@/components/scrolly-sections/mega-projects-title-section'
 import { MegaProjectsSection } from '@/components/scrolly-sections/mega-projects-section'
 import { PillarsSection } from '@/components/scrolly-sections/pillars-section'
 import { FinancialsSection } from '@/components/scrolly-sections/financials-section'
@@ -11,6 +12,7 @@ export default function Home() {
     <main>
       <HeroSection />
       <OpportunitySection />
+      <MegaProjectsTitleSection />
       <MegaProjectsSection />
       <PillarsSection />
       <FinancialsSection />
