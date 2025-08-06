@@ -7,12 +7,12 @@ import { cn } from '@/lib/utils';
 import { KeyTakeaways } from '@/components/key-takeaways';
 
 const partners = [
-  { name: 'CITIC Construction', imageUrl: '/images/partner-1.jpg', hint: 'CITIC office building' },
-  { name: 'Sinohydro', imageUrl: '/images/partner-2.jpg', hint: 'hydroelectric dam' },
-  { name: 'Beidahuang Group', imageUrl: '/images/partner-3.jpg', hint: 'large-scale farming equipment' },
-  { name: 'SANANBIO', imageUrl: '/images/partner-4.jpg', hint: 'modern indoor farm' },
-  { name: 'COFCO', imageUrl: '/images/partner-5.jpg', hint: 'food processing facility' },
-  { name: 'Chaucer Foods', imageUrl: '/images/partner-6.jpg', hint: 'freeze-dried fruit' },
+  { name: 'End-to-end', imageUrl: '/images/partner-1.jpg', hint: 'CITIC office building' },
+  { name: 'mastery', imageUrl: '/images/partner-2.jpg', hint: 'hydroelectric dam' },
+  { name: 'of', imageUrl: '/images/partner-3.jpg', hint: 'large-scale farming equipment' },
+  { name: 'the', imageUrl: '/images/partner-4.jpg', hint: 'modern indoor farm' },
+  { name: 'value', imageUrl: '/images/partner-5.jpg', hint: 'food processing facility' },
+  { name: 'chain.', imageUrl: '/images/partner-6.jpg', hint: 'freeze-dried fruit' },
 ];
 
 const takeaways = [
