@@ -3,6 +3,7 @@ import { OpportunitySection } from '@/components/scrolly-sections/opportunity-se
 import { MegaProjectsTitleSection } from '@/components/scrolly-sections/mega-projects-title-section'
 import { MegaProjectsSection } from '@/components/scrolly-sections/mega-projects-section'
 import { PillarsSection } from '@/components/scrolly-sections/pillars-section'
+import { FinancialsTitleSection } from '@/components/scrolly-sections/financials-title-section'
 import { FinancialsSection } from '@/components/scrolly-sections/financials-section'
 import { PartnersSection } from '@/components/scrolly-sections/partners-section'
 import { ConclusionSection } from '@/components/scrolly-sections/conclusion-section'
@@ -15,6 +16,7 @@ export default function Home() {
       <MegaProjectsTitleSection />
       <MegaProjectsSection />
       <PillarsSection />
+      <FinancialsTitleSection />
       <FinancialsSection />
       <PartnersSection />
       <ConclusionSection />

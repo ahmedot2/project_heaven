@@ -39,9 +39,6 @@ export function FinancialsSection() {
           
           {/* Left Column: Text Content & Legend */}
           <div className="text-left">
-            <h2 className="font-headline text-5xl md:text-7xl font-black uppercase tracking-tighter">
-              Investment &<br />Revenue
-            </h2>
             <p className="mt-6 text-xl md:text-2xl text-white/80 max-w-lg text-balance">
               We project a full payback period of{' '}
               <span className="text-accent font-bold">
