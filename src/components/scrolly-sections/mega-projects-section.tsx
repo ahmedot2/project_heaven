@@ -30,7 +30,7 @@ const projects = [
     title: "The Greenhouse Mega-Project",
     scale: "100,000 hectares",
     focus: "Protected agriculture",
-    imageUrl: "/images/mega-project-greenhouse.jpg",
+    imageUrl: "/images/mega-project-greenhouse.jpg?v=2",
     imageHint: "vast greenhouses",
     position: "left" as const,
   },
