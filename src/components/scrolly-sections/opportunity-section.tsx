@@ -91,7 +91,7 @@ export function OpportunitySection() {
           <p
             ref={textRef}
             className={cn(
-              "text-2xl md:text-3xl font-medium leading-snug text-black/80 max-w-3xl text-balance text-center transition-opacity duration-1000",
+              "text-xl md:text-2xl font-medium leading-snug text-black/80 max-w-3xl text-balance text-center transition-opacity duration-1000",
               isTextVisible ? "opacity-100" : "opacity-0"
             )}
           >
