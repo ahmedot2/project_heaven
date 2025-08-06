@@ -5,6 +5,7 @@ import Image from 'next/image';
 import { useOnScreen } from '@/hooks/use-on-screen';
 import { cn } from '@/lib/utils';
 import { KeyTakeaways } from '@/components/key-takeaways';
+import { Marquee } from '@/components/marquee';
 
 const partners = [
   { name: 'End-to-end', imageUrl: '/images/partner-1.jpg', hint: 'CITIC office building' },
@@ -14,6 +15,8 @@ const partners = [
   { name: 'value', imageUrl: '/images/partner-5.jpg', hint: 'food processing facility' },
   { name: 'chain.', imageUrl: '/images/partner-6.jpg', hint: 'freeze-dried fruit' },
 ];
+
+const firmNames = ["CITIC Construction", "Sinohydro", "SANANBIO", "COFCO Group", "Chaucer Foods"];
 
 const takeaways = [
     "World-leading Chinese firms will be leveraged for execution.",
@@ -55,7 +58,7 @@ export function PartnersSection() {
   const ref = useRef<HTMLDivElement>(null);
 
   return (
-    <section ref={ref} className="relative bg-white text-black py-24 md:py-32">
+    <section ref={ref} className="relative bg-white text-black pt-24 md:pt-32">
        <KeyTakeaways takeaways={takeaways} className="absolute top-4 right-4 text-black/50 hover:text-black hover:bg-black/10 z-30" />
        
        <div className="container mx-auto px-4 text-left mb-16">
@@ -69,6 +72,8 @@ export function PartnersSection() {
             <PartnerCard key={partner.name} {...partner} />
         ))}
       </div>
+      
+      <Marquee items={firmNames} />
     </section>
   );
 }
