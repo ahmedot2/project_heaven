@@ -22,7 +22,7 @@ const projects = [
     title: "The Toshka Project",
     scale: "1 million feddans",
     focus: "Leveraging the nile",
-    imageUrl: "/images/mega-project-toshka.jpg",
+    imageUrl: "/images/mega-project-toshka.jpg?v=2",
     imageHint: "toshka project aerial",
     position: "left" as const,
   },
