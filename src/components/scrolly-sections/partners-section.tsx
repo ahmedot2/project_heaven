@@ -7,12 +7,12 @@ import { cn } from '@/lib/utils';
 import { KeyTakeaways } from '@/components/key-takeaways';
 
 const partners = [
-  { name: 'CITIC Limited', logoUrl: 'https://placehold.co/200x100/ffffff/000000?text=CITIC', hint: 'CITIC logo' },
-  { name: 'Sinohydro Group', logoUrl: 'https://placehold.co/200x100/ffffff/000000?text=Sinohydro', hint: 'Sinohydro logo' },
-  { name: 'Beidahuang Group', logoUrl: 'https://placehold.co/200x100/ffffff/000000?text=Beidahuang', hint: 'Beidahuang Group logo' },
-  { name: 'SANANBIO', logoUrl: 'https://placehold.co/200x100/ffffff/000000?text=SANANBIO', hint: 'SANANBIO logo' },
-  { name: 'COFCO Group', logoUrl: 'https://placehold.co/200x100/ffffff/000000?text=COFCO', hint: 'COFCO Group logo' },
-  { name: 'Chaucer Foods', logoUrl: 'https://placehold.co/200x100/ffffff/000000?text=Chaucer', hint: 'Chaucer Foods logo' },
+  { name: 'CITIC Construction', imageUrl: '/images/partner-1.jpg', hint: 'CITIC office building' },
+  { name: 'Sinohydro', imageUrl: '/images/partner-2.jpg', hint: 'hydroelectric dam' },
+  { name: 'Beidahuang Group', imageUrl: '/images/partner-3.jpg', hint: 'large-scale farming equipment' },
+  { name: 'SANANBIO', imageUrl: '/images/partner-4.jpg', hint: 'modern indoor farm' },
+  { name: 'COFCO', imageUrl: '/images/partner-5.jpg', hint: 'food processing facility' },
+  { name: 'Chaucer Foods', imageUrl: '/images/partner-6.jpg', hint: 'freeze-dried fruit' },
 ];
 
 const takeaways = [
@@ -23,39 +23,51 @@ const takeaways = [
     "These partnerships de-risk the project and ensure operational excellence."
 ];
 
-export function PartnersSection() {
+function PartnerCard({ name, imageUrl, hint }: { name: string; imageUrl: string; hint: string }) {
   const ref = useRef<HTMLDivElement>(null);
-  const isVisible = useOnScreen(ref);
+  const isVisible = useOnScreen(ref, { threshold: 0.3 });
 
   return (
-    <section ref={ref} className="relative bg-white text-black py-24 md:py-32">
-       <KeyTakeaways takeaways={takeaways} className="absolute top-4 right-4 text-black/50 hover:text-black hover:bg-black/10" />
-      <div className="container mx-auto px-4 text-left">
-        <p className="mt-4 max-w-3xl text-xl md:text-2xl font-code text-accent text-balance">
+    <div
+      ref={ref}
+      className={cn(
+        'h-screen w-full relative flex items-center justify-center text-white transition-opacity duration-1000 ease-out',
+        isVisible ? 'opacity-100' : 'opacity-40'
+      )}
+    >
+      <Image
+        src={imageUrl}
+        alt={name}
+        data-ai-hint={hint}
+        fill
+        className="object-cover z-0"
+      />
+      <div className="absolute inset-0 bg-black/30 z-10" />
+      <div className="relative z-20 text-center">
+        <h3 className="font-headline text-5xl md:text-7xl font-bold uppercase tracking-tight">{name}</h3>
+      </div>
+    </div>
+  );
+}
+
+
+export function PartnersSection() {
+  const ref = useRef<HTMLDivElement>(null);
+
+  return (
+    <section ref={ref} className="relative bg-white text-black">
+       <KeyTakeaways takeaways={takeaways} className="sticky top-4 right-4 text-white/50 hover:text-white hover:bg-white/10 z-30" />
+       
+       <div className="container mx-auto px-4 py-24 md:py-32 text-left">
+        <p className="max-w-3xl text-xl md:text-2xl font-code text-accent text-balance">
           World-leading firms selected for their proven expertise in large-scale infrastructure, agritech, and global supply chain management to de-risk execution and ensure operational excellence.
         </p>
-        <div className="mt-16 grid grid-cols-2 md:grid-cols-3 gap-x-8 gap-y-12 max-w-4xl mx-auto items-center">
-          {partners.map((partner, index) => (
-            <div
-              key={partner.name}
-              className={cn(
-                'transition-all duration-500 ease-out',
-                isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-5'
-              )}
-              style={{ transitionDelay: `${index * 100}ms` }}
-            >
-              <div className="relative h-16 w-full grayscale opacity-80 hover:opacity-100 hover:grayscale-0 transition-all duration-300">
-                <Image 
-                  src={partner.logoUrl}
-                  data-ai-hint={partner.hint}
-                  alt={`${partner.name} logo`}
-                  fill
-                  className="object-contain"
-                />
-              </div>
-            </div>
-          ))}
-        </div>
+      </div>
+
+      <div className="bg-black">
+        {partners.map((partner) => (
+            <PartnerCard key={partner.name} {...partner} />
+        ))}
       </div>
     </section>
   );
