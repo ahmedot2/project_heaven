@@ -30,8 +30,8 @@ export function PartnersSection() {
   return (
     <section ref={ref} className="relative bg-white text-black py-24 md:py-32">
        <KeyTakeaways takeaways={takeaways} className="absolute top-4 right-4 text-black/50 hover:text-black hover:bg-black/10" />
-      <div className="container mx-auto px-4 text-center">
-        <p className="mt-4 max-w-3xl mx-auto text-lg text-black/60 text-balance">
+      <div className="container mx-auto px-4 text-left">
+        <p className="mt-4 max-w-3xl text-xl md:text-2xl font-code text-accent text-balance">
           World-leading firms selected for their proven expertise in large-scale infrastructure, agritech, and global supply chain management to de-risk execution and ensure operational excellence.
         </p>
         <div className="mt-16 grid grid-cols-2 md:grid-cols-3 gap-x-8 gap-y-12 max-w-4xl mx-auto items-center">
