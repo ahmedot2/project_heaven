@@ -11,8 +11,6 @@ export function MegaProjectsTitleSection() {
           playsInline
           className="w-full h-full object-cover"
         />
-        {/* Gradient Overlay */}
-        <div className="absolute inset-0 bg-gradient-to-t from-black via-black/60 to-transparent z-10" />
       </div>
       
       {/* UI and Text Content Layer */}
