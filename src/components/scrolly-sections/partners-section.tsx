@@ -31,11 +31,8 @@ export function PartnersSection() {
     <section ref={ref} className="relative bg-white text-black py-24 md:py-32">
        <KeyTakeaways takeaways={takeaways} className="absolute top-4 right-4 text-black/50 hover:text-black hover:bg-black/10" />
       <div className="container mx-auto px-4 text-center">
-        <h2 className="font-headline text-5xl md:text-7xl font-black uppercase tracking-tighter">
-          Strategic Partnerships
-        </h2>
-        <p className="mt-4 max-w-2xl mx-auto text-lg text-black/60">
-          World-leading firms selected for their proven expertise in large-scale infrastructure, agritech, and global supply chain management.
+        <p className="mt-4 max-w-3xl mx-auto text-lg text-black/60 text-balance">
+          World-leading firms selected for their proven expertise in large-scale infrastructure, agritech, and global supply chain management to de-risk execution and ensure operational excellence.
         </p>
         <div className="mt-16 grid grid-cols-2 md:grid-cols-3 gap-x-8 gap-y-12 max-w-4xl mx-auto items-center">
           {partners.map((partner, index) => (
