@@ -16,8 +16,8 @@ export function MegaProjectsTitleSection() {
       </div>
       
       {/* UI and Text Content Layer */}
-      <div className="relative z-20 flex flex-col items-center justify-center flex-grow text-center px-4">
-        <h1 className="font-headline text-6xl md:text-8xl lg:text-9xl font-black uppercase tracking-tighter text-neutral-100">
+      <div className="relative z-20 container mx-auto px-4 h-full flex flex-col items-start justify-center text-left">
+        <h1 className="font-headline text-6xl md:text-8xl lg:text-9xl font-black uppercase tracking-tighter text-neutral-100 max-w-4xl">
           Mega Projects
         </h1>
       </div>
