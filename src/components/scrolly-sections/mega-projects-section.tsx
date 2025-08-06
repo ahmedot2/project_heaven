@@ -63,17 +63,17 @@ function ProjectHighlight({ title, scale, focus, imageUrl, imageHint, position }
           "max-w-xl h-full flex flex-col justify-center",
           isLeft ? "text-left" : "text-right"
         )}>
-          <h2 className="font-headline text-5xl md:text-7xl lg:text-8xl font-black uppercase tracking-tighter text-balance">
+          <h2 className="font-headline text-4xl md:text-6xl lg:text-7xl font-black uppercase tracking-tighter text-balance">
             {title}
           </h2>
           <div className="mt-8 border-t border-white/20 pt-6 space-y-4">
             <div>
               <p className="font-code text-base uppercase tracking-widest text-accent">Scale:</p>
-              <p className="text-xl md:text-2xl text-white/80 font-semibold">{scale}</p>
+              <p className="text-lg md:text-xl text-white/80 font-semibold">{scale}</p>
             </div>
             <div>
               <p className="font-code text-base uppercase tracking-widest text-accent">Focus:</p>
-              <p className="text-xl md:text-2xl text-white/80 font-semibold">{focus}</p>
+              <p className="text-lg md:text-xl text-white/80 font-semibold">{focus}</p>
             </div>
           </div>
         </div>
