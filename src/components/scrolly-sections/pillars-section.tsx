@@ -40,11 +40,13 @@ function PillarCard({ id, title, investment, description, outcome, image, imageH
       <div className="container mx-auto px-4 flex-grow flex flex-col md:flex-row items-center gap-8 md:gap-16 py-16">
         <div className="w-full md:w-1/2 flex flex-col justify-center order-2 md:order-1">
           <div className="font-code text-sm text-accent font-bold tracking-widest">{id} / PILLAR</div>
-          <h2 className="font-headline text-5xl md:text-7xl font-black uppercase tracking-tighter mt-2">{title}</h2>
+          <h2 className="font-headline text-4xl md:text-6xl font-black uppercase tracking-tighter mt-2">{title}</h2>
           <div className="mt-6 border-t border-black/10 pt-6">
-            <p className="text-lg md:text-xl text-black/70 max-w-md text-balance">{description}</p>
-            <p className="mt-4 font-bold text-lg text-black">Investment: {investment}</p>
-            <p className="mt-2 font-semibold text-lg text-accent">{outcome}</p>
+            <p className="text-lg text-black/70 max-w-md text-balance">{description}</p>
+            <div className="mt-6 space-y-2">
+              <p className="font-semibold text-md text-black">Investment: <span className="font-bold">{investment}</span></p>
+              <p className="font-semibold text-md text-accent">{outcome}</p>
+            </div>
           </div>
         </div>
         <div className="w-full md:w-1/2 h-64 md:h-full relative order-1 md:order-2">
