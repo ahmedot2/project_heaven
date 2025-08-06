@@ -1,3 +1,4 @@
+
 "use client"
 
 import * as React from "react"
@@ -35,7 +36,7 @@ const chartConfig = {
 } satisfies ChartConfig
 
 const mutedColor = "hsl(137 6% 30%)"; 
-const highlightColor = "hsl(137 47% 49%)";
+const highlightColor = "hsl(var(--accent))";
 
 interface FinancialsChartProps {
   data: any[];
