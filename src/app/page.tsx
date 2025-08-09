@@ -7,6 +7,7 @@ import { FinancialsTitleSection } from '@/components/scrolly-sections/financials
 import { FinancialsSection } from '@/components/scrolly-sections/financials-section'
 import { PartnersTitleSection } from '@/components/scrolly-sections/partners-title-section'
 import { PartnersSection } from '@/components/scrolly-sections/partners-section'
+import { ConclusionTitleSection } from '@/components/scrolly-sections/conclusion-title-section'
 import { ConclusionSection } from '@/components/scrolly-sections/conclusion-section'
 
 export default function Home() {
@@ -21,6 +22,7 @@ export default function Home() {
       <FinancialsSection />
       <PartnersTitleSection />
       <PartnersSection />
+      <ConclusionTitleSection />
       <ConclusionSection />
     </main>
   )
