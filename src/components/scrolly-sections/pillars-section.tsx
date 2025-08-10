@@ -1,5 +1,6 @@
 import Image from 'next/image';
 import { KeyTakeaways } from '@/components/key-takeaways';
+import ScrollReveal from '@/components/scroll-reveal';
 
 const pillarContent = [
   {
@@ -42,7 +43,9 @@ function PillarCard({ id, title, investment, description, outcome, image, imageH
           <div className="font-code text-sm text-accent font-bold tracking-widest">{id} / PILLAR</div>
           <h2 className="font-headline text-4xl md:text-6xl font-black uppercase tracking-tighter mt-2">{title}</h2>
           <div className="mt-6 border-t border-black/10 pt-6">
-            <p className="text-lg text-black/70 max-w-md text-balance">{description}</p>
+            <ScrollReveal textClassName="text-lg text-black/70 max-w-md text-balance">
+              {description}
+            </ScrollReveal>
             <div className="mt-6 space-y-2">
               <p className="font-semibold text-md text-black">Investment: <span className="font-bold">{investment}</span></p>
               <p className="font-semibold text-md text-accent">{outcome}</p>

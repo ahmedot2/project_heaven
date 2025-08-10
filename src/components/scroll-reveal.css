@@ -1,0 +1,11 @@
+.scroll-reveal-text {
+  position: relative;
+  display: inline-block; /* Changed from flex for better text wrapping */
+  flex-wrap: wrap; /* Allows words to wrap to the next line */
+}
+
+.word {
+  position: relative;
+  display: inline-block;
+  white-space: pre; /* Preserves spaces but allows normal wrapping */
+}
