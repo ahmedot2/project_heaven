@@ -22,14 +22,14 @@ export function KeyTakeaways({ takeaways, className }: KeyTakeawaysProps) {
       <DialogTrigger asChild>
         <Button 
           variant="ghost" 
-          size="icon" 
           className={cn(
-            "rounded-full h-10 w-10 flex items-center justify-center",
+            "rounded-full flex items-center gap-2 px-4 py-2 font-code uppercase tracking-wider text-sm",
             className
           )}
           aria-label="Show Key Takeaways"
         >
-          <Lightbulb className="h-6 w-6 text-yellow-400 animate-pulse-glow" />
+          <Lightbulb className="h-5 w-5 text-yellow-400 animate-pulse-glow" />
+          <span>Read More</span>
         </Button>
       </DialogTrigger>
       <DialogContent className="sm:max-w-lg bg-background border-foreground/20 text-foreground">
