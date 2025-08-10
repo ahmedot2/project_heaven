@@ -21,7 +21,7 @@ export function ConclusionSection() {
 
           <div className="mt-16 border-t border-white/10 pt-8">
             <div className="flex items-center gap-6">
-              <span className="font-headline text-lg font-bold uppercase tracking-wider">ESTATE</span>
+              <span className="font-headline text-lg font-bold uppercase tracking-wider">HEAVEN</span>
               <span className="h-6 w-px bg-white/20"></span>
               <span className="font-headline text-lg font-bold uppercase tracking-wider">THE ARK</span>
             </div>
