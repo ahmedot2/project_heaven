@@ -18,6 +18,17 @@ export function ConclusionSection() {
           <p className="mt-6 max-w-2xl text-lg md:text-xl text-white/70 text-balance">
             Project HEAVEN represents a singular opportunity to make a strategic, high-impact investment. The Ark is prepared to lead this transformative endeavor and deliver exceptional value to the Qatar Investment Authority.
           </p>
+
+          <div className="mt-16 border-t border-white/10 pt-8">
+            <div className="flex items-center gap-6">
+              <span className="font-headline text-lg font-bold uppercase tracking-wider">ESTATE</span>
+              <span className="h-6 w-px bg-white/20"></span>
+              <span className="font-headline text-lg font-bold uppercase tracking-wider">THE ARK</span>
+            </div>
+            <p className="mt-4 font-code text-base uppercase tracking-widest text-yellow-400">
+              HIS EXCELLENCY SHEIKH JABR BIN JASIM BIN THANI AL THANI
+            </p>
+          </div>
         </div>
       </div>
       
