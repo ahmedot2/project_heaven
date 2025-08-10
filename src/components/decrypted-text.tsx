@@ -19,9 +19,11 @@ export function DecryptedText({ text, className, speed = 60 }: DecryptedTextProp
   const isVisible = useOnScreen(ref, { threshold: 0.5, triggerOnce: true });
   const animationFrameId = useRef<number | null>(null);
   const lastUpdateTime = useRef<number>(0);
+  const isAnimating = useRef(false);
 
   useEffect(() => {
-    if (isVisible && displayedText !== text) {
+    if (isVisible && !isAnimating.current) {
+      isAnimating.current = true;
       let currentIndex = 0;
       let scrambleIterations = 0;
 
@@ -49,7 +51,7 @@ export function DecryptedText({ text, className, speed = 60 }: DecryptedTextProp
           
           setDisplayedText(newText);
 
-          if (scrambleIterations < 2) { // Scramble the current revealing char a bit
+          if (scrambleIterations < 2) { 
              scrambleIterations++;
           } else {
             currentIndex++;
@@ -61,6 +63,7 @@ export function DecryptedText({ text, className, speed = 60 }: DecryptedTextProp
              if(animationFrameId.current) {
                 cancelAnimationFrame(animationFrameId.current);
              }
+             isAnimating.current = false;
              return;
           }
         }
@@ -75,8 +78,9 @@ export function DecryptedText({ text, className, speed = 60 }: DecryptedTextProp
       if (animationFrameId.current) {
         cancelAnimationFrame(animationFrameId.current);
       }
+      isAnimating.current = false;
     };
-  }, [isVisible, text, speed, displayedText]);
+  }, [isVisible, text, speed]);
 
   return (
     <span ref={ref} className={cn(className)}>
