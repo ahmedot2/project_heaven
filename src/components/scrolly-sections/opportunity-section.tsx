@@ -87,11 +87,11 @@ export function OpportunitySection() {
       
       {/* Constrained Concluding Text */}
       <div className="container mx-auto px-4 py-24 md:py-32">
-        <div className="flex justify-center">
+        <div className="flex justify-start">
           <p
             ref={textRef}
             className={cn(
-              "text-xl md:text-2xl font-medium leading-snug text-black/80 max-w-3xl text-balance text-center transition-opacity duration-1000",
+              "font-code text-xl md:text-2xl text-accent max-w-3xl text-balance text-left transition-opacity duration-1000",
               isTextVisible ? "opacity-100" : "opacity-0"
             )}
           >
