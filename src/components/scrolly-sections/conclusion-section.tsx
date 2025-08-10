@@ -13,7 +13,7 @@ export function ConclusionSection() {
   return (
     <section className="relative h-screen min-h-[800px] w-full text-white flex flex-col p-4 md:p-8">
       <Image
-        src="/images/conclusion-background.jpg"
+        src="/images/conclusion-background.jpg?v=2"
         alt="A hopeful view of a modern agricultural project at sunrise"
         data-ai-hint="futuristic agriculture sunrise"
         fill
