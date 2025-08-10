@@ -24,14 +24,14 @@ export function TextTyping({
   const ref = useRef<HTMLSpanElement>(null);
   const isVisible = useOnScreen(ref, { threshold: 0.5, triggerOnce: true });
   const isTypingFinished = useRef(false);
+  const currentIndex = useRef(0);
 
   useEffect(() => {
     if (isVisible && !isTypingFinished.current) {
-      let i = 0;
       const intervalId = setInterval(() => {
-        if (i < text.length) {
-          setDisplayedText(prev => prev + text.charAt(i));
-          i++;
+        if (currentIndex.current < text.length) {
+          setDisplayedText(prev => prev + text.charAt(currentIndex.current));
+          currentIndex.current++;
         } else {
           clearInterval(intervalId);
           isTypingFinished.current = true;
