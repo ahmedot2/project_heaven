@@ -8,6 +8,7 @@ import { AnimatedCounter } from '@/components/animated-counter';
 import { cn } from '@/lib/utils';
 import { KeyTakeaways } from '@/components/key-takeaways';
 import { DecryptedText } from '@/components/decrypted-text';
+import { TextTyping } from '@/components/text-typing';
 
 const takeaways = [
   "This is a vertically integrated $1B USD investment in Egypt's agriculture.",
@@ -89,15 +90,18 @@ export function OpportunitySection() {
       {/* Constrained Concluding Text */}
       <div className="container mx-auto px-4 py-24 md:py-32">
         <div className="flex justify-start">
-          <p
+          <div
             ref={textRef}
             className={cn(
               "font-code text-xl md:text-2xl text-accent max-w-3xl text-balance text-left transition-opacity duration-1000",
               isTextVisible ? "opacity-100" : "opacity-0"
             )}
           >
-            This proposal outlines a vertically integrated $1 Billion USD investment... capitalizing on a unique confluence of domestic need, government commitment, and global market opportunity.
-          </p>
+            <TextTyping
+              text="This proposal outlines a vertically integrated $1 Billion USD investment... capitalizing on a unique confluence of domestic need, government commitment, and global market opportunity."
+              typingSpeed={20}
+            />
+          </div>
         </div>
       </div>
     </section>

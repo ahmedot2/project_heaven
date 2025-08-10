@@ -1,0 +1,53 @@
+
+"use client";
+
+import { useState, useEffect, useRef } from 'react';
+import { useOnScreen } from '@/hooks/use-on-screen';
+import { cn } from '@/lib/utils';
+
+interface TextTypingProps {
+  text: string;
+  typingSpeed?: number;
+  className?: string;
+  showCursor?: boolean;
+  cursorCharacter?: string;
+}
+
+export function TextTyping({ 
+  text, 
+  typingSpeed = 50, 
+  className, 
+  showCursor = true,
+  cursorCharacter = '|' 
+}: TextTypingProps) {
+  const [displayedText, setDisplayedText] = useState('');
+  const ref = useRef<HTMLDivElement>(null);
+  const isVisible = useOnScreen(ref, { threshold: 0.5, triggerOnce: true });
+  const isTypingFinished = useRef(false);
+
+  useEffect(() => {
+    if (isVisible && !isTypingFinished.current) {
+      let i = 0;
+      const intervalId = setInterval(() => {
+        if (i < text.length) {
+          setDisplayedText(prev => prev + text.charAt(i));
+          i++;
+        } else {
+          clearInterval(intervalId);
+          isTypingFinished.current = true;
+        }
+      }, typingSpeed);
+
+      return () => clearInterval(intervalId);
+    }
+  }, [isVisible, text, typingSpeed]);
+
+  return (
+    <div ref={ref} className={cn("inline", className)}>
+      <span>{displayedText}</span>
+      {showCursor && !isTypingFinished.current && (
+        <span className="animate-blink">{cursorCharacter}</span>
+      )}
+    </div>
+  );
+}
