@@ -14,7 +14,7 @@ const projects = [
     title: "The New Delta Project",
     scale: "2.2 million feddans",
     focus: "Strategic crop cultivation",
-    imageUrl: "/images/mega-project-delta.jpg",
+    imageUrl: "/images/mega-project-delta.jpg?v=2",
     imageHint: "satellite new delta",
     position: "left" as const,
   },
