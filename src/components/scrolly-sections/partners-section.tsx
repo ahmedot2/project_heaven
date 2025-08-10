@@ -1,3 +1,4 @@
+
 'use client'
 
 import { useRef } from 'react';
@@ -6,6 +7,7 @@ import { useOnScreen } from '@/hooks/use-on-screen';
 import { cn } from '@/lib/utils';
 import { KeyTakeaways } from '@/components/key-takeaways';
 import { Marquee } from '@/components/marquee';
+import { TextTyping } from '@/components/text-typing';
 
 const partners = [
   { name: 'End-to-end', imageUrl: '/images/partner-1.jpg', hint: 'CITIC office building' },
@@ -62,8 +64,11 @@ export function PartnersSection() {
        <KeyTakeaways takeaways={takeaways} className="absolute top-4 right-4 text-black/50 hover:text-black hover:bg-black/10 z-30" />
        
        <div className="container mx-auto px-4 text-left mb-16">
-        <p className="max-w-3xl text-xl md:text-2xl font-code text-accent text-balance">
-          World-leading firms selected for their proven expertise in large-scale infrastructure, agritech, and global supply chain management to de-risk execution and ensure operational excellence.
+        <p className="max-w-3xl text-xl md:text-2xl font-code text-accent text-balance min-h-[5em]">
+          <TextTyping 
+            text="World-leading firms selected for their proven expertise in large-scale infrastructure, agritech, and global supply chain management to de-risk execution and ensure operational excellence."
+            typingSpeed={20}
+          />
         </p>
       </div>
 
