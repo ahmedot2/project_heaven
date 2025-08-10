@@ -21,7 +21,7 @@ export function TextTyping({
   cursorCharacter = '|' 
 }: TextTypingProps) {
   const [displayedText, setDisplayedText] = useState('');
-  const ref = useRef<HTMLDivElement>(null);
+  const ref = useRef<HTMLSpanElement>(null);
   const isVisible = useOnScreen(ref, { threshold: 0.5, triggerOnce: true });
   const isTypingFinished = useRef(false);
 
@@ -43,11 +43,11 @@ export function TextTyping({
   }, [isVisible, text, typingSpeed]);
 
   return (
-    <div ref={ref} className={cn("inline", className)}>
+    <span ref={ref} className={cn("inline", className)}>
       <span>{displayedText}</span>
       {showCursor && !isTypingFinished.current && (
         <span className="animate-blink">{cursorCharacter}</span>
       )}
-    </div>
+    </span>
   );
 }
