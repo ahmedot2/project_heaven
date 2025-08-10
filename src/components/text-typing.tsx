@@ -15,7 +15,7 @@ interface TextTypingProps {
 
 export function TextTyping({ 
   text, 
-  typingSpeed = 50, 
+  typingSpeed = 20, 
   className, 
   showCursor = true,
   cursorCharacter = '|' 
@@ -23,29 +23,60 @@ export function TextTyping({
   const [displayedText, setDisplayedText] = useState('');
   const ref = useRef<HTMLSpanElement>(null);
   const isVisible = useOnScreen(ref, { threshold: 0.5, triggerOnce: true });
-  const isTypingFinished = useRef(false);
+
+  const animationFrameId = useRef<number | null>(null);
+  const lastUpdateTime = useRef(0);
   const currentIndex = useRef(0);
+  const isAnimating = useRef(false);
 
   useEffect(() => {
-    if (isVisible && !isTypingFinished.current) {
-      const intervalId = setInterval(() => {
-        if (currentIndex.current < text.length) {
-          setDisplayedText(prev => prev + text.charAt(currentIndex.current));
-          currentIndex.current++;
-        } else {
-          clearInterval(intervalId);
-          isTypingFinished.current = true;
+    if (isVisible && !isAnimating.current && text) {
+      isAnimating.current = true;
+      const animate = (timestamp: number) => {
+        if (!lastUpdateTime.current) {
+          lastUpdateTime.current = timestamp;
         }
-      }, typingSpeed);
 
-      return () => clearInterval(intervalId);
+        const deltaTime = timestamp - lastUpdateTime.current;
+
+        if (deltaTime > typingSpeed) {
+          lastUpdateTime.current = timestamp;
+
+          if (currentIndex.current >= text.length) {
+            setDisplayedText(text);
+            if (animationFrameId.current) {
+              cancelAnimationFrame(animationFrameId.current);
+            }
+            isAnimating.current = false; // Mark as finished but allow re-trigger if props change
+            return;
+          }
+
+          setDisplayedText(text.substring(0, currentIndex.current + 1));
+          currentIndex.current++;
+        }
+        
+        animationFrameId.current = requestAnimationFrame(animate);
+      };
+
+      animationFrameId.current = requestAnimationFrame(animate);
     }
+
+    return () => {
+      if (animationFrameId.current) {
+        cancelAnimationFrame(animationFrameId.current);
+      }
+      isAnimating.current = false;
+      currentIndex.current = 0;
+      lastUpdateTime.current = 0;
+    };
   }, [isVisible, text, typingSpeed]);
+  
+  const isTypingFinished = displayedText.length === text.length;
 
   return (
     <span ref={ref} className={cn("inline", className)}>
       <span>{displayedText}</span>
-      {showCursor && !isTypingFinished.current && (
+      {showCursor && !isTypingFinished && (
         <span className="animate-blink">{cursorCharacter}</span>
       )}
     </span>
