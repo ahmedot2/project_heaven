@@ -1,6 +1,8 @@
+
 import { Download } from 'lucide-react';
 import { KeyTakeaways } from '@/components/key-takeaways';
 import Image from 'next/image';
+import { TextTyping } from '@/components/text-typing';
 
 const takeaways = [
   "This is a strategic, high-impact investment for the Qatar Investment Authority.",
@@ -29,9 +31,12 @@ export function ConclusionSection() {
         <div className="flex-grow flex items-center justify-start">
             <div className="container mx-auto">
                 <div className="max-w-4xl text-left">
-                    <p className="mt-6 max-w-3xl font-code text-xl md:text-2xl text-white/90 text-balance">
-                    Project HEAVEN represents a singular opportunity to make a strategic, high-impact investment. The Ark is prepared to lead this transformative endeavor and deliver exceptional value to the Qatar Investment Authority.
-                    </p>
+                    <div className="mt-6 max-w-3xl font-code text-xl md:text-2xl text-white/90 text-balance">
+                      <TextTyping 
+                        text="Project HEAVEN represents a singular opportunity to make a strategic, high-impact investment. The Ark is prepared to lead this transformative endeavor and deliver exceptional value to the Qatar Investment Authority."
+                        typingSpeed={20}
+                      />
+                    </div>
 
                     <div className="mt-16 border-t border-white/10 pt-8">
                     <div className="flex items-center gap-6">
