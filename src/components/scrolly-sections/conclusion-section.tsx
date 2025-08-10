@@ -18,23 +18,6 @@ export function ConclusionSection() {
           <p className="mt-6 max-w-2xl text-lg md:text-xl text-white/70 text-balance">
             Project HEAVEN represents a singular opportunity to make a strategic, high-impact investment. The Ark is prepared to lead this transformative endeavor and deliver exceptional value to the Qatar Investment Authority.
           </p>
-          
-          <div className="mt-12 space-y-8">
-            <div className="flex items-center gap-8">
-              <a 
-                href="mailto:contact@the-ark.invest" 
-                className="font-code text-3xl md:text-4xl tracking-widest text-accent uppercase hover:underline underline-offset-8"
-              >
-                Contact
-              </a>
-              <a 
-                href="#" 
-                className="font-code text-3xl md:text-4xl tracking-widest text-accent uppercase hover:underline underline-offset-8"
-              >
-                Proceed
-              </a>
-            </div>
-          </div>
         </div>
       </div>
       
