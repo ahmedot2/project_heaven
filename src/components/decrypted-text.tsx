@@ -51,7 +51,7 @@ export function DecryptedText({ text, className, speed = 60 }: DecryptedTextProp
           
           setDisplayedText(newText);
 
-          if (scrambleIterations < 2) { 
+          if (scrambleIterations < 0) { // Changed from 2 to 0
              scrambleIterations++;
           } else {
             currentIndex++;
