@@ -7,6 +7,7 @@ import { useOnScreen } from '@/hooks/use-on-screen';
 import { AnimatedCounter } from '@/components/animated-counter';
 import { cn } from '@/lib/utils';
 import { KeyTakeaways } from '@/components/key-takeaways';
+import { DecryptedText } from '@/components/decrypted-text';
 
 const takeaways = [
   "This is a vertically integrated $1B USD investment in Egypt's agriculture.",
@@ -72,8 +73,8 @@ export function OpportunitySection() {
           <h2 className="font-headline text-5xl md:text-7xl font-black uppercase tracking-tighter">
             The Opportunity
           </h2>
-          <p className="mt-8 font-code text-xl md:text-2xl text-accent text-balance">
-            A $1 Billion Strategic Investment in Egypt&apos;s Agricultural Future
+          <p className="mt-8 font-code text-xl md:text-2xl text-accent text-balance min-h-[3em]">
+            <DecryptedText text="A $1 Billion Strategic Investment in Egypt's Agricultural Future" />
           </p>
         </div>
       </div>
